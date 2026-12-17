@@ -79,6 +79,7 @@ week2_sg = week1_sg + [
 ]
 
 os.environ.pop("SMTP_USER", None)
+cc.SOURCES.pop("songkick")  # covered by tests/songkick_check.py
 for wk, (t, s) in enumerate([(week1_tm, week1_sg), (week2_tm, week2_sg)], 1):
     cc.SOURCES["ticketmaster"]["fetch"] = lambda cfg, t=t: t
     cc.SOURCES["seatgeek"]["fetch"] = lambda cfg, s=s: s

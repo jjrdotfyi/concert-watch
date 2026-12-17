@@ -274,9 +274,143 @@ def fetch_seatgeek(cfg):
     return list(found.values())
 
 
+# ---------------------------------------------------------------- Songkick (public city pages)
+
+SK_HEADERS = {
+    "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+LD_JSON = re.compile(r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>', re.S | re.I)
+
+
+def sk_events_in(page_html):
+    """Every schema.org MusicEvent (or festival) in a Songkick page's embedded JSON-LD."""
+    found = []
+    for block in LD_JSON.findall(page_html):
+        try:
+            data = json.loads(htmllib.unescape(block.strip()))
+        except ValueError:
+            continue
+        stack = data if isinstance(data, list) else [data]
+        for item in stack:
+            if not isinstance(item, dict):
+                continue
+            if "@graph" in item:
+                stack.extend(item["@graph"])
+                continue
+            kind = item.get("@type", "")
+            kind = " ".join(kind) if isinstance(kind, list) else kind
+            if "MusicEvent" in kind or "Festival" in kind:
+                found.append(item)
+    return found
+
+
+def sk_parse(ev):
+    loc = ev.get("location") or {}
+    if isinstance(loc, list):
+        loc = loc[0] if loc else {}
+    addr = loc.get("address") or {}
+    if isinstance(addr, str):
+        addr = {"addressLocality": addr}
+    geo = loc.get("geo") or {}
+    performers = ev.get("performer") or []
+    if isinstance(performers, dict):
+        performers = [performers]
+    names, genres = [], []
+    for p in performers:
+        if p.get("name") and p["name"] not in names:
+            names.append(clean(p["name"]))
+        g = p.get("genre") or []
+        for name in ([g] if isinstance(g, str) else g):
+            name = name.replace("_", " ").replace(" and ", " & ")
+            if name and name not in genres:
+                genres.append(name)
+    url = (ev.get("url") or "").split("?")[0]
+    m = re.search(r"/(?:concerts|id)/(\d+)", url)
+    start = ev.get("startDate") or ""
+    status = str(ev.get("eventStatus") or "").rsplit("/", 1)[-1]
+    title = " + ".join(names[:3]) if names else clean(ev.get("name"))
+    return {
+        "source": "songkick",
+        "id": "sk:" + (m.group(1) if m else url),
+        "title": title,
+        "artists": names,
+        "date": start[:10],
+        "time": start[11:16] if len(start) > 10 else "",
+        "venue": clean(loc.get("name")),
+        "city": clean(addr.get("addressLocality")),
+        "state": addr.get("addressRegion") or "",
+        "lat": num(geo.get("latitude")),
+        "lon": num(geo.get("longitude")),
+        "url": url,
+        "genres": genres,
+        "price": None,
+        "onsale": "",
+        "status": "cancelled" if "Cancel" in status else ("postponed" if "Postpon" in status else ""),
+    }
+
+
+def fetch_songkick(cfg):
+    metros = cfg.get("songkick_metros") or []
+    if not metros:
+        raise MissingKey("no songkick_metros in config.json, skipped")
+    last_day = (date.today() + timedelta(days=int(cfg["months_ahead"] * 30.5))).isoformat()
+    found, empty = {}, []
+    for slug in metros:
+        before = len(found)
+        for page in range(1, 120):
+            url = f"https://www.songkick.com/en/metro-areas/{slug}"
+            resp = None
+            for attempt in range(3):
+                try:
+                    resp = session.get(url, params={"page": page}, headers=SK_HEADERS, timeout=60)
+                    if resp.status_code in (200, 404):
+                        break
+                except requests.RequestException as exc:
+                    print(f"  {slug} page {page} attempt {attempt + 1} failed: {exc}")
+                time.sleep(5 * (attempt + 1))
+            if resp is None or resp.status_code != 200:
+                code = resp.status_code if resp is not None else "no response"
+                if page == 1:
+                    raise RuntimeError(f"Songkick refused {slug} ({code})")
+                break
+            events = sk_events_in(resp.text)
+            if page == 1 and not events:
+                DEBUG = HERE / "debug"
+                DEBUG.mkdir(exist_ok=True)
+                (DEBUG / f"songkick-{slug}.html").write_text(resp.text[:600000], encoding="utf-8")
+            new = 0
+            for ev in events:
+                try:
+                    show = sk_parse(ev)
+                except Exception as exc:
+                    print(f"  skipped a Songkick event: {exc}")
+                    continue
+                if not show["date"] or show["date"] > last_day:
+                    continue
+                if show["id"] not in found:
+                    found[show["id"]] = show
+                    new += 1
+            if not new:  # past the last page, or the rest is beyond months_ahead
+                break
+            time.sleep(1.5)
+        got = len(found) - before
+        print(f"  songkick {slug}: {got}")
+        if not got:
+            empty.append(slug)
+    if empty and len(empty) == len(metros):
+        raise RuntimeError("no events read from any Songkick city page; the page layout may have changed")
+    for slug in empty:
+        skipped.append(f"Songkick: no events read for {slug}. That city page may have changed.")
+    return list(found.values())
+
+
 SOURCES = {
     "ticketmaster": {"label": "Ticketmaster", "fetch": fetch_ticketmaster},
     "seatgeek": {"label": "SeatGeek", "fetch": fetch_seatgeek},
+    "songkick": {"label": "Songkick", "fetch": fetch_songkick},
 }
 
 

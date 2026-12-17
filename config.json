@@ -1,30 +1,95 @@
 {
-  "home": {"name": "Indianapolis", "lat": 39.7684, "lon": -86.1581},
-
+  "home": {
+    "name": "Indianapolis",
+    "lat": 39.7684,
+    "lon": -86.1581
+  },
   "metro_miles": 35,
   "max_miles": 260,
   "months_ahead": 12,
-
+  "songkick_metros": [
+    "25521-us-indianapolis",
+    "8935-us-fort-wayne",
+    "22040-us-cincinnati",
+    "9480-us-columbus",
+    "11887-us-louisville",
+    "6853-us-st-louis",
+    "9426-us-chicago",
+    "18073-us-detroit"
+  ],
   "regional_genre_keywords": [
-    "alternative", "indie", "punk", "emo", "post-punk", "shoegaze",
-    "hip-hop", "hip hop", "rap", "r&b", "rnb", "soul",
-    "rock", "electronic", "dance", "edm", "house", "techno"
+    "alternative",
+    "indie",
+    "punk",
+    "emo",
+    "post-punk",
+    "shoegaze",
+    "hip-hop",
+    "hip hop",
+    "rap",
+    "r&b",
+    "rnb",
+    "r and b",
+    "soul",
+    "rock",
+    "electronic",
+    "dance",
+    "edm",
+    "house",
+    "techno"
   ],
   "regional_include_untagged": false,
-
   "skip_title_keywords": [
-    "parking", "vip package", "vip upgrade", "suite rental", "premium seat", "lot pass",
-    "tribute", "cover band", "karaoke", "open mic", "symphony", "orchestra", "gift card"
+    "parking",
+    "vip package",
+    "vip upgrade",
+    "suite rental",
+    "premium seat",
+    "lot pass",
+    "tribute",
+    "cover band",
+    "karaoke",
+    "open mic",
+    "symphony",
+    "orchestra",
+    "gift card"
   ],
-
   "hubs": [
-    {"name": "Fort Wayne", "lat": 41.0793, "lon": -85.1394},
-    {"name": "Cincinnati", "lat": 39.1031, "lon": -84.5120},
-    {"name": "Columbus", "lat": 39.9612, "lon": -82.9988},
-    {"name": "Louisville", "lat": 38.2527, "lon": -85.7585},
-    {"name": "St. Louis", "lat": 38.6270, "lon": -90.1994},
-    {"name": "Chicago", "lat": 41.8781, "lon": -87.6298},
-    {"name": "Detroit", "lat": 42.3314, "lon": -83.0458}
+    {
+      "name": "Fort Wayne",
+      "lat": 41.0793,
+      "lon": -85.1394
+    },
+    {
+      "name": "Cincinnati",
+      "lat": 39.1031,
+      "lon": -84.512
+    },
+    {
+      "name": "Columbus",
+      "lat": 39.9612,
+      "lon": -82.9988
+    },
+    {
+      "name": "Louisville",
+      "lat": 38.2527,
+      "lon": -85.7585
+    },
+    {
+      "name": "St. Louis",
+      "lat": 38.627,
+      "lon": -90.1994
+    },
+    {
+      "name": "Chicago",
+      "lat": 41.8781,
+      "lon": -87.6298
+    },
+    {
+      "name": "Detroit",
+      "lat": 42.3314,
+      "lon": -83.0458
+    }
   ],
   "hub_miles": 40
 }

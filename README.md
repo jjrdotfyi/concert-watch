@@ -4,9 +4,10 @@ Emails you every Wednesday morning with concerts announced in the past week, in 
 
 ## What it checks
 
-1. **Ticketmaster** (Discovery API) and **SeatGeek** (Platform API): every upcoming music event within 260 straight-line miles of downtown Indianapolis, 12 months out. That covers every venue those two sell or list, with no venue list to keep up.
-2. Shows listed on both are merged into one line.
-3. `shows.json` keeps every show already seen. Only shows that are new since the last run get emailed.
+1. **Songkick** city pages: Indianapolis, Fort Wayne, Cincinnati, Columbus, Louisville, St. Louis, Chicago and Detroit. These cover small rooms as well as big venues, whoever sells the tickets. No key needed. The script reads the public pages, so it can break if Songkick changes its layout or blocks GitHub's servers.
+2. **SeatGeek** (Platform API) and, when you have a key, **Ticketmaster** (Discovery API): every upcoming music event within 260 straight-line miles of downtown Indianapolis, 12 months out.
+3. A show listed on more than one source is merged into one line.
+4. `shows.json` keeps every show already seen. Only shows that are new since the last run get emailed.
 
 260 straight-line miles reaches the Detroit suburbs (Pine Knob is about 251). Roads run longer than straight lines, so this is roughly a 4.5 to 5 hour drive. It also reaches Milwaukee, Nashville, Grand Rapids and Lexington.
 
@@ -28,6 +29,7 @@ All in `config.json`. Edit on GitHub with the pencil icon.
 4. `regional_include_untagged`: `true` also sends regional shows with no genre tag. Expect a lot more.
 5. `skip_title_keywords`: shows whose title contains any of these are never sent (parking passes, VIP add-ons, tribute bands).
 6. `hubs`: the cities used to group regional shows.
+7. `songkick_metros`: the Songkick city pages to read. Each is the part of the page address after `/metro-areas/`, for example `25521-us-indianapolis`.
 
 `watchlist.txt`: one artist per line. Put other names for the same act on the same line with `|`, for example `Kanye West | Ye`.
 
@@ -49,9 +51,10 @@ After that it runs on its own every Wednesday at about 7:23 am Eastern.
 
 ## Known gaps
 
-1. Venues that sell only through other ticket sellers (some small rooms use DICE, Etix, Eventbrite or sell at the door) may not appear. Check the venue list in the first email and ask for a scraper for any venue that is missing.
-2. Genre tags come from the ticket sites and are often broad or missing. That is why the watchlist ignores genre.
-3. An artist on the watchlist with a common name (for example "Venus" or "Divorce") can match a different act with the same name.
+1. A venue missing from Songkick and SeatGeek will not appear. Check the venue list in the first email and ask for a scraper for any venue that is missing.
+2. If a Songkick city page returns nothing, the run saves that page to `debug/` and the email says so. That file shows what changed.
+3. Genre tags come from the ticket sites and are often broad or missing. That is why the watchlist ignores genre.
+4. An artist on the watchlist with a common name (for example "Venus" or "Divorce") can match a different act with the same name.
 
 ## If something goes wrong
 
@@ -62,4 +65,4 @@ After that it runs on its own every Wednesday at about 7:23 am Eastern.
 ## Notes
 
 1. Each run commits an updated `shows.json`. Past shows are dropped from it automatically.
-2. `tests/fixture_run.py` runs two fake weeks offline to check the merge and filter logic.
+2. `tests/fixture_run.py` runs two fake weeks offline to check the merge and filter logic. `tests/songkick_check.py` checks the Songkick reader against a fake city page.
