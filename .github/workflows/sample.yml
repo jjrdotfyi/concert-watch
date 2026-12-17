@@ -1,0 +1,29 @@
+name: Send sample email
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Build and send sample
+        env:
+          TICKETMASTER_KEY: ${{ secrets.TICKETMASTER_KEY }}
+          SEATGEEK_CLIENT_ID: ${{ secrets.SEATGEEK_CLIENT_ID }}
+          SEATGEEK_SECRET: ${{ secrets.SEATGEEK_SECRET }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: python check-concerts.py --sample
+      - name: Save sample for preview
+        run: |
+          git config user.name "concert-watch-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add last-email.html
+          git commit -m "Sample email" || echo none
+          git push

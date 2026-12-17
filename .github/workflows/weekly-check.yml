@@ -1,0 +1,37 @@
+name: Weekly concert check
+
+on:
+  schedule:
+    - cron: "23 12 * * 3"   # Wednesdays, 7:23 am Eastern (12:23 UTC). GitHub can run a few minutes late.
+  workflow_dispatch:         # adds a "Run workflow" button for manual runs
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Check for new shows
+        env:
+          TICKETMASTER_KEY: ${{ secrets.TICKETMASTER_KEY }}
+          SEATGEEK_CLIENT_ID: ${{ secrets.SEATGEEK_CLIENT_ID }}
+          SEATGEEK_SECRET: ${{ secrets.SEATGEEK_SECRET }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          ALWAYS_EMAIL: ${{ vars.ALWAYS_EMAIL }}
+        run: python check-concerts.py
+      - name: Save show list
+        if: always()
+        run: |
+          git config user.name "concert-watch-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Show list $(date -u +%F)" || echo "No changes"
+          git push

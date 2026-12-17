@@ -1,0 +1,210 @@
+# Artists you play. A show by anyone here is always emailed, at any distance inside the radius.
+# Seeded from NewPipe Wrapped (Dec 2026): about 245 artists, top first by genre.
+# One artist per line. Lines starting with # are ignored. Matching ignores case and punctuation.
+# Add another name for the same act on the same line, separated by |  (example: Kanye West | Ye)
+
+Lil Pump
+BROCKHAMPTON
+IDK
+Aesop Rock
+Danny Brown
+Vince Staples
+Denzel Curry
+Paris Texas
+CZARFACE
+Chance the Rapper
+Lil Wayne
+Joey Valence & Brae
+Rico Nasty
+Kanye West | Ye
+Open Mike Eagle
+Death Grips
+Lil Jon
+redveil
+A$AP Rocky
+Jeezy
+OKGutta
+chase usa
+JID
+Ski Mask The Slump God
+billy woods
+Armand Hammer
+Kenny Beats
+JPEGMAFIA
+Injury Reserve
+Run The Jewels
+Ghostface Killah
+Busta Rhymes
+Soulja Boy
+Young Thug
+Cities Aviv
+Earl Sweatshirt
+MIKE
+Paul Wall
+Rich Boy
+David Banner
+Lil B
+Polo G
+2 Chainz
+Lil Ugly Mane
+Saafir
+Cordae
+Rich The Kid
+PissMoneySamuel
+Drake
+Tory Lanez
+Mickey Avalon
+Brokencyde
+Quad City DJ's
+Westside Cowboy
+Wednesday
+Modest Mouse
+feeble little horse
+St. Vincent
+Iguana Death Cult
+Psychedelic Porn Crumpets
+Phoebe Bridgers
+Holidays in United States
+twisted teens
+The Strokes
+Fat Dog
+Cameron Winter
+Geese
+Ty Segall
+Panic Shack
+Vampire Weekend
+Caroline Rose
+Horsegirl
+Annabelle Dinda
+Viagra Boys
+Venus
+Teen Suicide
+Joyce Manor
+Sunny Day Real Estate
+Teen Mortgage
+Tigers Jaw
+The Front Bottoms
+mary in the junkyard
+Private Function
+Better Oblivion Community Center
+MJ Lenderman
+Slint
+The Microphones
+Sun Kil Moon
+Car Seat Headrest
+Cate Le Bon
+Parquet Courts
+Lambrini Girls
+The Bug Club
+Silly Goose
+Stiff Richards
+The Chats
+Squid
+Been Stellar
+Divorce
+Courtney Barnett
+Kurt Vile
+Alex G
+Japanese Breakfast
+Weyes Blood
+Lucy Dacus
+Julien Baker
+Neutral Milk Hotel
+Mama's Broke
+Squirrel Flower
+Duster
+Football, Etc.
+The Brave Little Abacus
+By Storm
+she's green
+Slow Pulp
+Olivia Rodrigo
+Mannequin Pussy
+Cloud Nothings
+Fan Club
+The Homme
+Computerwife
+Big Dumb Baby
+Touching Ice
+Neopet Graveyard
+Styrofoam Winos
+Carissa's Wierd
+Mom Jeans.
+Wampire
+The Garden
+Interpol
+Weezer
+Metronomy
+Kate Bush
+Febuary
+Marietta
+Movements
+State Champs
+Oakwood
+Daisy Grenade
+AJJ
+Locs
+Stereosity
+Matt & Kim
+Foxy Shazam
+Beau Jennings & The Tigers
+Tim Easton
+Travis Linville
+Billy Strings
+Orla Gartland
+Maggie Rogers
+girli
+Phantogram
+The Seers
+Ultimate Dog
+Negative Hustle
+Trooper Salute
+Title Fight
+Gouge Away
+PISS
+Show Me The Body
+A Place To Bury Strangers
+YHWH Nailgun
+Low Sievert
+Fever Ray
+Gorillaz
+Cocteau Twins
+Sweet Trip
+Jane Remover
+underscores
+Nia Archives
+The Knife
+Boards of Canada
+Ninajirachi
+Massive Attack
+Röyksopp
+Robyn
+James Blake
+Left Boy
+Florence + The Machine
+Kero Kero Bonito
+Neil Cicierega
+Tinashe
+Pitbull
+BADBADNOTGOOD
+Judas Priest
+Nine Inch Nails
+Bring Me The Horizon
+Queens of the Stone Age
+Soundgarden
+Gojira
+NoMeansNo
+POISON RÜIN
+Chat Pile
+System Of A Down
+Spineshank
+Papa Roach
+Godhead
+Orange 9mm
+Alien Ant Farm
+Faith No More
+My Bloody Valentine
+Kaatayra
+AC/DC
+3OH!3
+Kid Rock
