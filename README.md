@@ -35,12 +35,12 @@ To preview with your current rules, go to **Actions > Send sample email > Run wo
 
 ## Setup (about 20 minutes)
 
-1. **Get a Ticketmaster key.** Sign up at developer.ticketmaster.com. Open **My Apps**, and copy the **Consumer Key**. Free, 5,000 calls a day; this uses well under 500 a week.
-2. **Get a SeatGeek client ID.** Sign in at seatgeek.com, go to seatgeek.com/account/develop, click **Create an app**, and copy the **Client ID** (and the secret, if shown).
+1. **Get a SeatGeek client ID.** Sign in at seatgeek.com, go to seatgeek.com/account/develop, click **Create an app**, and copy the **Client ID** (and the secret, if shown).
+2. **Optional: get a Ticketmaster key.** Sign up at developer.ticketmaster.com, open **My Apps**, and copy the **Consumer Key**. The script runs without it and skips Ticketmaster until the key is added. Ticketmaster-only shows then start alerting the week after the key goes in.
 3. **Add secrets.** In the repository: **Settings > Secrets and variables > Actions > New repository secret**. Add:
-   1. `TICKETMASTER_KEY`: the Consumer Key
-   2. `SEATGEEK_CLIENT_ID`: the Client ID
-   3. `SEATGEEK_SECRET`: the client secret (optional)
+   1. `SEATGEEK_CLIENT_ID`: the Client ID
+   2. `SEATGEEK_SECRET`: the client secret (optional)
+   3. `TICKETMASTER_KEY`: the Consumer Key, once you have one
    4. `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_TO`: same values as floor watch. You can reuse the same Gmail app password.
 4. **Run it once by hand.** **Actions > Weekly concert check > Run workflow.** The first run saves every show already on sale and emails "baseline saved." That email lists the Indy-area venues found, so you can spot any missing venue.
 5. **Optional:** run **Send sample email** to see what a full week looks like with your rules.

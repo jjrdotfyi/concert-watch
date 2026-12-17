@@ -44,6 +44,10 @@ CONFIG_FILE = HERE / "config.json"
 WATCH_FILE = HERE / "watchlist.txt"
 STATE_FILE = HERE / "shows.json"
 WINDOW_DAYS = 14
+class MissingKey(Exception):
+    """A source has no API key yet. It is skipped quietly, not reported as a failure."""
+
+
 session = requests.Session()
 session.headers.update({"User-Agent": "concert-watch/1.0 (personal weekly email)"})
 
@@ -201,7 +205,7 @@ def tm_window(key, cfg, start, stop, found, depth=0):
 def fetch_ticketmaster(cfg):
     key = os.environ.get("TICKETMASTER_KEY")
     if not key:
-        raise RuntimeError("TICKETMASTER_KEY secret not set")
+        raise MissingKey("no TICKETMASTER_KEY secret yet, skipped")
     found = {}
     for start, stop in windows(cfg["months_ahead"]):
         tm_window(key, cfg, start, stop, found)
@@ -244,7 +248,7 @@ def sg_parse(ev):
 def fetch_seatgeek(cfg):
     cid = os.environ.get("SEATGEEK_CLIENT_ID")
     if not cid:
-        raise RuntimeError("SEATGEEK_CLIENT_ID secret not set")
+        raise MissingKey("no SEATGEEK_CLIENT_ID secret yet, skipped")
     home = cfg["home"]
     found = {}
     for start, stop in windows(cfg["months_ahead"]):
@@ -541,6 +545,9 @@ def send_email(subject, html, text):
 
 # ---------------------------------------------------------------- main
 
+skipped = []
+
+
 def collect(state, problems):
     """Fetch every source. Returns (lists, sources that ran fine)."""
     lists, ok = [], []
@@ -548,6 +555,9 @@ def collect(state, problems):
         label = src["label"]
         try:
             shows = src["fetch"](CFG)
+        except MissingKey as exc:
+            skipped.append(f"{label}: {exc}.")
+            continue
         except Exception as exc:
             problems.append(f"{label}: check failed ({exc}).")
             continue
@@ -608,6 +618,7 @@ def main():
             entry["ids"] = sorted(set(entry["ids"]) | set(s["ids"]))
         save_state(state)
 
+    notes.extend(skipped)
     counts = {sec: sum(1 for s in picked if s["section"] == sec) for sec in ("watch", "metro", "regional")}
     total = len(picked)
     for name in ok:
@@ -648,6 +659,9 @@ def main():
         send_email(subject, html, text)
 
     if not ok:
+        if skipped and not problems:
+            print("No source has an API key yet: " + " ".join(skipped))
+            return
         sys.exit(1)
 
 
